@@ -6,14 +6,12 @@ from PIL import Image
 import pyttsx3
 import uuid
 
-# Create outputs directory
 OUTPUT_DIR = Path("outputs")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# Initialize TTS engine (offline)
 tts_engine = pyttsx3.init()
-tts_engine.setProperty('rate', 150)    # Speaking speed
-tts_engine.setProperty('volume', 1.0)  # Full volume
+tts_engine.setProperty('rate', 150)    
+tts_engine.setProperty('volume', 1.0)  
 
 def speak(text: str):
     """Simple function to speak text"""
@@ -23,7 +21,6 @@ def speak(text: str):
 
 def generate_image(prompt: str):
     """Generate image using Pollinations.ai free API"""
-    # Add UUID to prevent caching
     unique_prompt = f"{prompt} {uuid.uuid4()}"
     formatted_prompt = unique_prompt.replace(" ", "-").replace(",", "").replace("'", "")
     
@@ -48,12 +45,11 @@ def text_to_image_and_speech():
         print("❌ No prompt entered.\n")
         return
 
-    speak(prompt)  # Speak the prompt
+    speak(prompt)  
 
     try:
         image_bytes = generate_image(prompt)
 
-        # Save image
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         filename = OUTPUT_DIR / f"image_{timestamp}.jpg"
         with open(filename, "wb") as f:
@@ -61,7 +57,6 @@ def text_to_image_and_speech():
 
         print(f"✅ Image saved: {filename}")
 
-        # Show image
         img = Image.open(filename)
         img.show()
 
@@ -85,9 +80,8 @@ def show_menu():
     print("-"*50)
 
 def main():
-    print("🖼️🎤 Welcome to the Free Text-to-Image & Speech Tool!")
-    print("Powered by Pollinations.ai (free API) + pyttsx3 (offline TTS)\n")
-
+    print("🖼️🎤 Welcome to the  Text-to-Image & Speech Tool!")
+    
     while True:
         try:
             show_menu()
